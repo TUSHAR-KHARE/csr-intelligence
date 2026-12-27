@@ -1,0 +1,36 @@
+# Confidential source data and real-data outputs
+/data/private/
+/data/processed/
+/data/real/
+/outputs/
+/reports/
+
+# Local databases, credentials, and runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.temp
+*.part
+~$*.xlsx
+
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Owner credentials and local editor/runtime artifacts
+*.pem
+*.key
+*.pfx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

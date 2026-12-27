@@ -1,0 +1,8 @@
+Flask
+numpy
+openpyxl
+pandas
+pytest
+reportlab
+matplotlib
+Pillow

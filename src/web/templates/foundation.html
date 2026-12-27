@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>CSR Intelligence · Analytics</title>
+<link rel="icon" href="{{ url_for('static', filename='CSR-Intelligence-favicon.ico') }}" type="image/x-icon" sizes="256x256">
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='refinements.css') }}"></head>
+<body>
+<noscript><p class="error-banner">JavaScript is required to use this local analytics application.</p></noscript>
+<a class="skip-link" href="#dashboard">Skip to analytics</a>
+<aside class="sidebar" aria-label="Dashboard navigation">
+  <a class="brand" href="#dashboard" aria-label="CSR Intelligence">CI<span>INTELLIGENCE</span></a>
+  <nav><a class="nav-item active" href="#dashboard" aria-current="page"><span aria-hidden="true">▦</span>Overview</a>
+  <a class="nav-item" href="#analytics-charts"><span aria-hidden="true">▥</span>Charts</a>
+  <a class="nav-item" href="#analysis-table"><span aria-hidden="true">☷</span>Records</a>
+  <a class="nav-item" href="#about-project"><span aria-hidden="true">ⓘ</span>About</a></nav>
+</aside>
+<main id="dashboard">
+  <header class="page-header">
+    <div><p class="eyebrow">OPERATIONS / CSR ANALYTICS</p><h1>CSR Intelligence</h1>
+    <p class="subtitle">A clear view of distribution and delivery performance.</p></div>
+    <div class="header-status"><span id="source-badge" class="source-badge" hidden></span>
+    <button id="demo" class="button secondary" type="button" disabled>Reset Data</button>
+    <button id="theme-toggle" class="button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾</button>
+    <button id="mobile-menu-toggle" class="button mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">☰</button></div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+      <a href="#dashboard">Overview</a><a href="#analytics-charts">Charts</a><a href="#analysis-table">Records</a><a href="#about-project">About</a>
+    </nav>
+  </header>
+  <section id="welcome" class="welcome-panel" aria-labelledby="welcome-title" tabindex="-1">
+    <p class="eyebrow">SUPPLY CHAIN ANALYTICS &amp; AUTOMATION</p>
+    <h2 id="welcome-title">Welcome to CSR Intelligence</h2>
+    <p class="welcome-description">Transform your CSR reports into actionable distribution and delivery insights.</p>
+    <div class="welcome-options">
+      <article><h3>Analyze your report</h3><p>Upload a CSV or Excel report to generate your interactive dashboard.</p>
+        <button id="welcome-upload" class="button primary" type="button">Upload report</button><small>CSV / XLSX · Up to 5 MiB</small></article>
+      <article><h3>Explore a demo</h3><p>Experience the analytics dashboard without uploading a report.</p>
+        <button id="explore-demo" class="button secondary" type="button">Explore demo</button><small>Illustrative sample dataset</small>
+        <details class="sample-download"><summary>Download sample report</summary>
+          <div class="sample-download-options" role="group" aria-label="Sample report download formats">
+            <a id="sample-csv" class="button secondary" href="{{ url_for('sample_report', format_name='csv') }}" download="CSR_Sample_Report.csv">CSV (.csv)</a>
+            <a id="sample-xlsx" class="button secondary" href="{{ url_for('sample_report', format_name='xlsx') }}" download="CSR_Sample_Report.xlsx">Excel (.xlsx)</a>
+          </div>
+        </details></article>
+    </div>
+    <ul class="capability-summary"><li>{{ bootstrap.capabilities.kpis }} Performance KPIs</li><li>{{ bootstrap.capabilities.charts }} Interactive Charts</li><li>{{ bootstrap.capabilities.filters }} Analytical Filters</li></ul>
+  </section>
+  <section id="upload-strip" class="upload-strip" aria-label="Report upload" hidden>
+    <div class="upload-description"><strong>Your CSR, ready to analyze</strong><small>One CSV or XLSX · Up to 5 MiB</small></div>
+    <div class="upload-file">
+      <input id="file" class="file-input" type="file" accept=".csv,.xlsx" aria-label="Choose one CSR report">
+      <button id="choose-file" type="button" class="button secondary">Choose file</button>
+      <span id="file-name" class="file-name">No file selected</span>
+      <small id="file-selection-state"></small>
+    </div>
+    <div class="upload-metadata"><span class="context-label">REPORTING PERIOD</span><strong id="reporting-period">Preparing sample data</strong></div>
+    <div class="upload-metadata"><span class="context-label">RECORDS IN VIEW</span><strong id="selected-records">—</strong></div>
+    <button id="upload" type="button" class="button primary" disabled>Analyze report <span aria-hidden="true">↗</span></button>
+  </section>
+  <p id="state" role="status" aria-live="polite">Choose a report or explore the illustrative demo.</p>
+  <section id="encoding-fallback" class="encoding-fallback" aria-label="CSV encoding assistance" hidden>
+    <label>Source CSV encoding <select id="encoding"><option value="">Choose source encoding</option><option value="utf-8">UTF-8</option><option value="utf-8-sig">UTF-8 BOM</option><option value="cp1252">CP1252</option><option value="utf-16">UTF-16 BOM</option><option value="utf-16-le">UTF-16 LE</option><option value="utf-16-be">UTF-16 BE</option></select></label>
+    <span>Use the encoding confirmed by the file's source, then Retry request. Corrupt files must be corrected at source.</span>
+  </section>
+  <section id="error-banner" class="error-banner" role="alert" hidden><span id="error-message"></span>
+    <button id="retry" class="button secondary" type="button">Retry request</button></section>
+  <div id="analysis-content" hidden>
+  <section class="filter-panel" aria-labelledby="filter-title">
+    <div class="section-heading"><div><p class="eyebrow">REFINE YOUR VIEW</p><h2 id="filter-title">Filter analysis</h2></div>
+      <div class="button-row"><button id="reset-filters" type="button" class="button quiet">↺ Reset all filters</button>
+      <button id="apply-filters" type="button" class="button primary">Apply filters</button></div></div>
+    <div id="filters" class="filter-grid"></div>
+    <div class="filter-status"><p id="filter-summary" class="filter-summary">All records · All filter dimensions</p><span id="pending-filters" class="pending-filters" role="status" hidden>Unapplied changes · Select Apply filters</span></div>
+  </section>
+  <div class="section-heading performance-overview-heading"><h2>Performance Overview</h2>
+    <div id="download-control" class="download-control" aria-busy="false" hidden>
+      <button id="download-toggle" class="button secondary" type="button" aria-label="Download analytical report" aria-haspopup="menu" aria-expanded="false" aria-controls="download-options" disabled>Download ▾</button>
+      <div id="download-options" class="download-options" role="menu" aria-label="Analytical report formats" hidden>
+        <button type="button" role="menuitem" tabindex="-1" data-export="pdf">PDF Report (.pdf)</button>
+        <button type="button" role="menuitem" tabindex="-1" data-export="excel">Excel Report (.xlsx)</button>
+        <button type="button" role="menuitem" tabindex="-1" data-export="png">Dashboard (.png)</button>
+      </div>
+      <span id="download-status" class="download-status" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+  <section aria-label="Approved dashboard KPIs" id="kpi-cards" class="kpi-grid"></section>
+  <div id="empty-banner" class="empty-banner" hidden>No records match these filters. Reset all filters to restore the complete dataset.</div>
+  <details id="quality" class="quality-panel"><summary id="quality-summary">Data coverage and validation</summary><ul id="quality-details"></ul></details>
+  <section id="analytics-charts" aria-labelledby="charts-title"><div class="section-heading chart-section-title"><div><p class="eyebrow">DELIVERY INSIGHTS</p><h2 id="charts-title">Operational performance</h2></div><span class="section-hint">Hover or focus a mark for exact values</span></div>
+    <div id="chart-grid" class="chart-grid"></div></section>
+  <section id="analysis-table" class="table-panel" aria-labelledby="table-title">
+    <div class="section-heading"><div><p class="eyebrow">BEHIND THE NUMBERS</p><h2 id="table-title">Analytical records</h2></div>
+      <label class="table-search">Search selected records<input id="table-search" type="search" placeholder="Distributor, vehicle, status…"></label></div>
+    <p class="table-hint">Search affects this table only. KPIs and charts use the complete filtered dataset. Excluded quantities remain visible.</p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable analytical records"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+    <div class="table-footer"><span id="table-summary"></span><div class="button-row"><label>Rows <select id="page-size"><option>10</option><option>25</option><option>50</option></select></label>
+      <button id="previous-page" class="button secondary" type="button">← Previous</button><button id="next-page" class="button secondary" type="button">Next →</button></div></div>
+  </section>
+  </div>
+  {% include 'about.html' %}
+  <footer class="page-footer"><strong>CSR Intelligence</strong></footer>
+</main>
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+  <h2 id="reset-title">Reset uploaded data?</h2><p id="reset-description">Discard this uploaded analysis and return to the welcome screen?</p>
+  <div class="button-row"><button id="cancel-reset" class="button secondary" type="button">Cancel</button><button id="confirm-reset" class="button primary" type="button">Reset Data</button></div>
+</dialog>
+<div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+<button id="back-to-top" class="button back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+<script id="bootstrap" type="application/json">{{ bootstrap|tojson }}</script>
+<script type="module" src="{{ url_for('static', filename='bootstrap.mjs') }}"></script>
+</body></html>

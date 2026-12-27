@@ -1,0 +1,2 @@
+# Optional PDF verification; no production imports.
+pypdf

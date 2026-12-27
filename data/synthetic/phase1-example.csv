@@ -1,0 +1,4 @@
+Billing Date,DB Delivery Date,LR No.,Qty in MT,Standard TAT,Status,Live Status,Delivery Date,Vehicle No
+01-01-2026,,,2.5,3,Pending,Pending,unchanged source field,SYN-TRUCK-01
+01/01/2026,,LR-SYN-01,1.25,3,Pending,In-Transit,unchanged source field,SYN-TRUCK-01
+01.01.2026,05.01.2026,LR-SYN-02,0,3,Delivered,On-Time,unchanged source field,SYN-TRUCK-02

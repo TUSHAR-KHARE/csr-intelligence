@@ -1,0 +1,31 @@
+<section id="about-project" class="about-panel" aria-labelledby="about-title" tabindex="-1">
+  <p class="eyebrow">SUPPLY CHAIN ANALYTICS &amp; AUTOMATION</p>
+  <h2 id="about-title">About CSR Intelligence</h2>
+  <p class="about-intro">A local analytics application for validating CSR reports and understanding distribution and delivery performance. It brings source checks, consistent delivery classifications and interactive analysis into one traceable workflow.</p>
+  <div class="about-grid">
+    <article><h3>Business problem &amp; objectives</h3><p>CSR reports can contain inconsistent dates, quantities, identifiers and delivery labels. This project preserves source evidence, identifies records requiring verification and presents approved operational measures with explicit exclusions and uncertainty.</p></article>
+    <article><h3>Validation &amp; preprocessing</h3><p>A single CSV or XLSX passes through immutable ingestion, day-first date parsing, identifier and whitespace normalization, positive finite quantity checks and chronology validation. DB Delivery Date provides completion evidence; LR provides dispatch evidence. Corrections and actionable exceptions remain traceable to the original source row.</p></article>
+    <article><h3>Analytical methodology</h3><p>The Python analytics engine calculates all KPIs and chart datasets. Filters combine using AND before grouping and ranking. Quantities retain decimal precision. Delivered-record rates and matched TAT cohorts disclose exclusions. Distributor identity matches normalized names without fuzzy merging, with Ship to Party codes retained for traceability.</p></article>
+    <article><h3>Interactive analysis</h3><p>Explore seven filters and seven charts, approved Top N rankings, keyboard and pointer chart details, fullscreen views and searchable, paged analytical records. Reporting periods reflect the selected Billing Dates. Pending selections apply together using Apply filters.</p></article>
+    <article><h3>Technology stack</h3><p>Python and Flask serve the local application; OpenPyXL reads XLSX files. The processing foundation includes Pandas and NumPy. HTML, CSS, vanilla JavaScript and SVG present engine results. Pytest and Node-based real Chrome checks verify behavior. No frontend framework or external analytics service is required.</p></article>
+    <article><h3>Temporary sessions &amp; privacy</h3><p>No login, report history or permanent report store. Upload bytes and the current view stay in the live tab's memory. Disposable backend resources are bounded and cleaned up; an open analysis can rebuild transparently without inactivity expiry. Fresh visits start at the welcome screen; the sample dashboard loads only when selected. Only a light/dark preference may persist locally.</p></article>
+  </div>
+  <h3>Approved KPI definitions</h3>
+  <dl class="kpi-definitions">
+    <div><dt>Total MT</dt><dd>Sum of valid positive finite quantities across selected records.</dd></div>
+    <div><dt>Delivered MT</dt><dd>Valid quantity in records classified as Delivered.</dd></div>
+    <div><dt>Pending MT</dt><dd>Valid quantity in records classified as Pending.</dd></div>
+    <div><dt>In Transit MT</dt><dd>Valid quantity in records classified as In Transit.</dd></div>
+    <div><dt>Outstanding MT percentage</dt><dd>(Pending MT + In Transit MT) / Total MT × 100. The acceptable limit is inclusive at 10%; unavailable when the denominator is zero or eligible status quantities remain unresolved.</dd></div>
+    <div><dt>On-time delivery records</dt><dd>Completed records with valid timeliness classified On Time, including early deliveries.</dd></div>
+    <div><dt>Delayed delivery records</dt><dd>Completed records with valid timeliness classified Delayed. Repeated vehicles remain separate delivery records.</dd></div>
+    <div><dt>On-time delivery rate</dt><dd>On-time completed records / all completed records with valid timeliness × 100.</dd></div>
+    <div><dt>Average Standard TAT</dt><dd>Mean Standard TAT for completed records with valid Standard and Actual TAT, using equal record weights.</dd></div>
+    <div><dt>Average Actual TAT</dt><dd>Mean Actual TAT for the same matched completed-record cohort.</dd></div>
+    <div><dt>Total unique vehicles</dt><dd>Distinct valid normalized vehicle identifiers in the selected records.</dd></div>
+    <div><dt>Total distributors</dt><dd>Distinct whitespace-normalized, case-insensitive distributor names. Multiple codes under the same name form one distributor; missing names remain unidentified.</dd></div>
+  </dl>
+  <p>Undefined rates and means are N/A. Invalid quantities are excluded from MT measures while their records remain available for eligible record-based measures. Display rounding is applied only after analysis.</p>
+  <p class="sample-explanation">Sample Data is independently generated synthetic demonstration data. Its names, vehicles and quantities are invented; it contains no confidential company records or implied business outcomes.</p>
+  <p class="developer-credit">Developed by <strong>Tushar Khare</strong> · <a href="https://tushar-khare-portfolio.netlify.app" target="_blank" rel="noopener noreferrer">View portfolio ↗</a></p>
+</section>

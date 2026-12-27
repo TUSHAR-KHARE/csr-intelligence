@@ -150,7 +150,8 @@ def test_default_local_factory_stays_local_with_public_environment(monkeypatch, 
 def test_gunicorn_does_not_trust_forwarding_headers():
     settings = runpy.run_path(str(ROOT/'gunicorn.conf.py'))
     assert settings['forwarded_allow_ips'] == ''
-    assert settings['forwarder_headers'] == []
+    # Gunicorn accepts comma-separated strings here, not Python lists.
+    assert settings['forwarder_headers'] == ''
 
 
 @pytest.mark.parametrize('extension', ['csv', 'xlsx'])

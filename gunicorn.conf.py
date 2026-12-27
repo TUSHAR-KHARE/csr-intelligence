@@ -2,4 +2,4 @@
 # No client-supplied X-Forwarded-* or WSGI-routing headers are trusted, including
 # requests arriving over loopback. Render supplies the real Host header.
 forwarded_allow_ips = ''
-forwarder_headers = []
+forwarder_headers = ''

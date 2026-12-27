@@ -5,6 +5,7 @@ The author has chosen to provide no project license. This notice identifies depe
 | Dependency | Installed license indication | Role |
 |---|---|---|
 | Flask, Werkzeug, itsdangerous, Jinja2, MarkupSafe | BSD family | Web runtime |
+| Gunicorn | MIT | Unix production WSGI server |
 | NumPy | BSD-3-Clause plus bundled-component notices | Numerical runtime |
 | Pandas | BSD-3-Clause | Processing support |
 | OpenPyXL | MIT | XLSX input/reports |

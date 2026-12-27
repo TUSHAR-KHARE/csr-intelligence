@@ -126,7 +126,7 @@ Never add actual company records, identifiers, private reports, credentials or e
 
 ## Known limitations
 
-- Local portfolio application; deployment is deferred. Linux/cloud qualification was not performed.
+- Local Windows operation is verified. The opt-in [Render deployment configuration](docs/RENDER-DEPLOYMENT.md) requires live build/startup verification; Linux/cloud resource qualification was not performed.
 - One file per submission; no merging, permanent history, login or five-job asynchronous queue. Existing safe-busy behavior and upload/resource limits apply, including the 5 MiB file limit.
 - Original cutoff is preserved during recovery. Unsupported/unresolved evidence is disclosed, not silently repaired.
 - Excel/chart precision follows spreadsheet floating-point limits. PDF/PNG have bounded glyph/category/layout support and can safely reject unsupported content.

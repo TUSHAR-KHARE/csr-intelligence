@@ -1,4 +1,4 @@
-"""Local-only Flask adapter; protected processing/analytics remain authoritative."""
+"""Flask adapter; local-only by default, with an explicit public WSGI entry point."""
 import atexit
 from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
@@ -213,10 +213,11 @@ def create_app(config=None):
 
     @app.before_request
     def guard():
-        if request.remote_addr not in {'127.0.0.1', '::1'}:
+        public_origin = app.config.get('PUBLIC_ORIGIN')
+        if not public_origin and request.remote_addr not in {'127.0.0.1', '::1'}:
             return jsonify(error='local_only'), 403
         if request.method == 'POST':
-            if request.headers.get('Origin') != request.host_url.rstrip('/'):
+            if request.headers.get('Origin') != (public_origin or request.host_url.rstrip('/')):
                 return jsonify(error='origin_rejected'), 403
             tab, token = request.headers.get('X-Tab-Key', ''), request.headers.get('X-CSRF-Token', '')
             try:
